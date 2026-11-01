@@ -50,6 +50,15 @@
     },
     {
       "@type": "MobileApplication",
+      "name": "Remarq",
+      "url": "https://remarq.yusasarisoy.com/",
+      "installUrl": "https://apps.apple.com/app/remarq-screenshot-voice-notes/id6826850259",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "author": { "@id": "https://yusasarisoy.com/#person" }
+    },
+    {
+      "@type": "MobileApplication",
       "name": "Airy",
       "url": "https://airy.yusasarisoy.com/",
       "installUrl": "https://apps.apple.com/app/airy-photo-and-video-cleaner/id6818994109",
@@ -100,13 +109,13 @@
 :root,[data-theme="dark"]{
   --bg:#0a0a0a;--ink:#ecebe6;--body:#b5b4ae;--dim:#8b8a84;--line:#1e1e1d;--strong:#3a3a38;--plate:#121211;
   --hdr:rgba(10,10,10,.88);--hover:#ffffff;
-  --airy:#4ccb93;--burnin:#ff8a1f;--nora:#f0d6aa;
+  --airy:#4ccb93;--burnin:#ff8a1f;--nora:#f0d6aa;--remarq:#c8f03c;
   color-scheme:dark;
 }
 [data-theme="light"]{
   --bg:#f4f3ef;--ink:#141414;--body:#3f3e3a;--dim:#6b6a64;--line:#e0ded7;--strong:#b9b7ae;--plate:#ebeae5;
   --hdr:rgba(244,243,239,.88);--hover:#000000;
-  --airy:#0f7b53;--burnin:#c4610a;--nora:#8a6a3e;
+  --airy:#0f7b53;--burnin:#c4610a;--nora:#8a6a3e;--remarq:#8dc21f;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -156,7 +165,7 @@ kbd{display:inline-block;position:relative;clip-path:inset(0 round 4px);font-fam
 .app{display:grid;grid-template-columns:80px minmax(0,1fr) 260px;gap:24px;padding:36px 0;border-top:1px solid var(--line)}
 .app .name{margin:0;font-size:clamp(40px,5vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1;transition:color .25s}
 .app:hover .name{color:var(--c)}
-.app.airy{--c:var(--airy)}.app.burnin{--c:var(--burnin)}.app.nora{--c:var(--nora)}
+.app.airy{--c:var(--airy)}.app.burnin{--c:var(--burnin)}.app.nora{--c:var(--nora)}.app.remarq{--c:var(--remarq)}
 .app p{margin:0;font-size:16px;line-height:1.55;color:var(--body);max-width:56ch}
 .app-links{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding-top:10px}
 .row{display:grid;grid-template-columns:168px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:18px 0;border-top:1px solid var(--line)}
@@ -325,29 +334,29 @@ body.still .still-layer .dot{animation:breathe 10s ease-in-out infinite}
   </section>
 
   <section id="work" class="wrap" data-entry>
-    <div class="sec-head mono"><span data-i="own_head">own apps · live and maintained</span><span>#0002 to #0004</span></div>
+    <div class="sec-head mono"><span data-i="own_head">own apps · live and maintained</span><span>#0002 to #0005</span></div>
     <div id="ownList"></div>
 
-    <div class="sec-head mono" style="padding-top:120px" data-entry><span data-i="archive_head">archive · built with teams</span><span>#0005 to #0009</span></div>
+    <div class="sec-head mono" style="padding-top:120px" data-entry><span data-i="archive_head">archive · built with teams</span><span>#0006 to #0010</span></div>
     <div id="archiveList"></div>
   </section>
 
   <section id="process" class="wrap block process" data-entry>
-    <div class="sec-head ruled mono"><span data-i="process_head">under the hood · how I ship apps</span><span>#0010</span></div>
+    <div class="sec-head ruled mono"><span data-i="process_head">under the hood · how I ship apps</span><span>#0011</span></div>
     <p class="lead" data-i="process_lead">My apps and games ship on a release pipeline I built and maintain. One hub. Every app. A new release every month.</p>
     <ol class="steps" id="stepList"></ol>
     <div class="cards" id="cardList"></div>
   </section>
 
   <section id="log" class="wrap block log" data-entry>
-    <div class="sec-head mono" style="margin-bottom:-18px"><span data-i="log_exp">log · experience</span><span>#0011</span></div>
+    <div class="sec-head mono" style="margin-bottom:-18px"><span data-i="log_exp">log · experience</span><span>#0012</span></div>
     <div id="jobList"></div>
     <div id="extraList"></div>
     <a class="mono" href="#cv" id="logCv" style="align-self:flex-start"><kbd>c</kbd><span data-i="cv_link">read this page as a one-page CV</span></a>
   </section>
 
   <section id="contact" class="wrap contact" data-entry>
-    <span class="mono dim">#0012</span>
+    <span class="mono dim">#0013</span>
     <h2 data-i="contact_h2">Let's talk about the next app.</h2>
     <p class="small" style="margin:0;max-width:48ch" data-i="contact_desc">Reach out to discuss a product, refactor, team standard, or iOS architecture.</p>
     <a class="mail" href="mailto:yusasarisoy@icloud.com">yusasarisoy@icloud.com</a>
@@ -550,27 +559,30 @@ const S = {
 
 /* ─── Content ─── */
 const OWN = [
-  { key: "airy", no: "#0002", title: "Airy", platform: "iOS", host: "airy.yusasarisoy.com", url: "https://apps.apple.com/app/airy-photo-and-video-cleaner/id6818994109",
+  { key: "remarq", no: "#0002", title: "Remarq", platform: "iOS", host: "remarq.yusasarisoy.com", url: "https://apps.apple.com/app/remarq-screenshot-voice-notes/id6826850259",
+    desc: { en: "An iOS app that adds a voice note to any screenshot, photo, screen recording or video right from Share, transcribes it on the phone and finds it later by what you said.", tr: "Ekran görüntüsüne, fotoğrafa, ekran kaydına ya da videoya Paylaş'tan sesli not ekleyen, notu telefonda yazıya döken ve sonra söylediğinle bulmanı sağlayan iOS uygulaması." },
+    tags: { en: "voice notes · on-device transcription · search what you said", tr: "sesli not · cihazda yazıya dökme · söylediğinle arama" } },
+  { key: "airy", no: "#0003", title: "Airy", platform: "iOS", host: "airy.yusasarisoy.com", url: "https://apps.apple.com/app/airy-photo-and-video-cleaner/id6818994109",
     desc: { en: "An iOS app that helps you sort out the photos and videos you no longer need and clear out space on your phone.", tr: "Galerindeki artık ihtiyacın olmayan fotoğraf ve videoları ayıklayıp telefonunda yer açmana yardım eden iOS uygulaması." },
     tags: { en: "photo cleanup · video cleanup · more space", tr: "fotoğraf temizliği · video temizliği · daha fazla alan" } },
-  { key: "burnin", no: "#0003", title: "Burnin", platform: "iOS", host: "burnin.yusasarisoy.com", url: "https://apps.apple.com/app/burnin-video-captions/id6810343491",
+  { key: "burnin", no: "#0004", title: "Burnin", platform: "iOS", host: "burnin.yusasarisoy.com", url: "https://apps.apple.com/app/burnin-video-captions/id6810343491",
     desc: { en: "An iOS app that transcribes speech on the phone, detects gaps and speakers automatically, and burns editable captions into the video.", tr: "Videodaki konuşmayı telefonda yazıya döken, boşlukları ve konuşmacıları otomatik tespit eden, düzenlenebilir altyazıları videoya gömen iOS uygulaması." },
     tags: { en: "automatic captions · speaker labeling · no account", tr: "otomatik altyazı · konuşmacı ayrımı · hesap yok" } },
-  { key: "nora", no: "#0004", title: "Nora", platform: "iOS · watchOS", host: "nora.yusasarisoy.com", url: "https://apps.apple.com/app/nora-panic-anxiety-relief/id6760661722",
+  { key: "nora", no: "#0005", title: "Nora", platform: "iOS · watchOS", host: "nora.yusasarisoy.com", url: "https://apps.apple.com/app/nora-panic-anxiety-relief/id6760661722",
     desc: { en: "A health app that guides users through panic moments, then helps them understand body signals through HRV, symptom logs, mood check-ins, and privacy-first insights.", tr: "Panik anında nefes egzersiziyle yanında olan, sakinleşince de HRV, semptom ve duygu kayıtlarından bedeninin verdiği sinyalleri anlamana yardım eden sağlık uygulaması." },
     tags: { en: "HRV tracking · crisis mode · Apple Watch · privacy", tr: "HRV takibi · kriz modu · Apple Watch · gizlilik" } }
 ];
 
 const ARCHIVE = [
-  { no: "#0005", title: { en: "e-dergi", tr: "e-dergi" }, url: "https://apps.apple.com/tr/app/t%C3%BCrk-telekom-e-dergi/id1300055075",
+  { no: "#0006", title: { en: "e-dergi", tr: "e-dergi" }, url: "https://apps.apple.com/tr/app/t%C3%BCrk-telekom-e-dergi/id1300055075",
     desc: { en: "A digital reading platform for hundreds of magazines and newspapers, with offline reading and AI-powered audio news highlights.", tr: "Yüzlerce e-dergi ve gazeteyi tek yerde sunan dijital okuma platformu. Favoriler, çevrimdışı okuma ve yapay zeka destekli Sesli Gündem." } },
-  { no: "#0006", title: { en: "UTTS", tr: "UTTS" }, url: "https://apps.apple.com/tr/app/ulusal-ta%C5%9F%C4%B1t-tan%C4%B1ma-sistemi/id6738048572",
+  { no: "#0007", title: { en: "UTTS", tr: "UTTS" }, url: "https://apps.apple.com/tr/app/ulusal-ta%C5%9F%C4%B1t-tan%C4%B1ma-sistemi/id6738048572",
     desc: { en: "National Vehicle Recognition System for tax-secure fuel sales, with each sale recorded in the regulated flow.", tr: "Akaryakıt satışlarında vergi güvenliği için geliştirilen Ulusal Taşıt Tanıma Sistemi. Plaka bilgisi otomatik iletilir, satış kayıt altına alınır." } },
-  { no: "#0007", title: { en: "DOA", tr: "DOA" }, url: "https://apps.apple.com/tr/app/doa/id6499423131",
+  { no: "#0008", title: { en: "DOA", tr: "DOA" }, url: "https://apps.apple.com/tr/app/doa/id6499423131",
     desc: { en: "A recycling system that connects deposit packaging with return points and gives users deposit value back.", tr: "Depozitosu olan ambalajları iade noktalarıyla buluşturan ve iade bedelini kullanıcıya geri veren geri dönüşüm sistemi." } },
-  { no: "#0008", title: { en: "getir", tr: "getir" }, url: "https://apps.apple.com/tr/app/getir-market-yemek-ve-dahas%C4%B1/id995280265",
+  { no: "#0009", title: { en: "getir", tr: "getir" }, url: "https://apps.apple.com/tr/app/getir-market-yemek-ve-dahas%C4%B1/id995280265",
     desc: { en: "A high-traffic delivery experience. Work focused on making core ordering flows more reliable at scale.", tr: "Market, yemek ve günlük ihtiyaç siparişlerini hızlıca ulaştıran yüksek trafikli teslimat deneyimi. Odak, temel sipariş akışlarını ölçekte daha güvenilir kılmaktı." } },
-  { no: "#0009", title: { en: "WeWALK", tr: "WeWALK" }, url: "https://apps.apple.com/tr/app/wewalk-ak%C4%B1ll%C4%B1-harita/id1344297911",
+  { no: "#0010", title: { en: "WeWALK", tr: "WeWALK" }, url: "https://apps.apple.com/tr/app/wewalk-ak%C4%B1ll%C4%B1-harita/id1344297911",
     desc: { en: "A smart map that helps visually impaired users move through the city with more confidence and independence.", tr: "Görme engelli kullanıcıların şehirde daha özgür hareket etmesine yardımcı olan akıllı harita deneyimi." } }
 ];
 
@@ -609,6 +621,7 @@ const CONTRIBUTION = { from: "2022.01", to: "2025.09", role: { en: "iOS Tech Edi
 const EDUCATION = { from: "2016", to: "2019", role: { en: "Software Engineering", tr: "Yazılım Mühendisliği" }, where: { en: "Bahçeşehir Üniversitesi", tr: "Bahçeşehir Üniversitesi" } };
 
 const CV_WORKS = [
+  { title: "Remarq", en: "Voice notes on screenshots and videos, found by what you said.", tr: "Ekran görüntüsü ve videolara sesli not, söylediğinle bulunur." },
   { title: "Nora", en: "Panic support and body signals: HRV, symptom logs, Apple Watch.", tr: "Panik anında destek ve beden sinyalleri: HRV, semptom kaydı, Apple Watch." },
   { title: "Burnin", en: "On-device transcription with speaker labels and burned-in captions.", tr: "Cihazda yazıya dökme, konuşmacı ayrımı ve videoya gömülen altyazılar." },
   { title: "Airy", en: "Sorts out the photos and videos you no longer need.", tr: "Artık ihtiyacın olmayan fotoğraf ve videoları ayıklar." },
