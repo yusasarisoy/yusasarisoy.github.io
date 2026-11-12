@@ -37,6 +37,7 @@
       "sameAs": [
         "https://linkedin.com/in/yusasarisoy",
         "https://github.com/yusasarisoy",
+        "https://www.youtube.com/@yusasarisoy",
         "https://apps.apple.com/developer/yusa-sarisoy/id1680342142"
       ]
     },
@@ -363,6 +364,7 @@ body.still .still-layer .dot{animation:breathe 10s ease-in-out infinite}
     <div class="contact-links mono">
       <a href="https://github.com/yusasarisoy" target="_blank" rel="noreferrer">github ↗</a>
       <a href="https://linkedin.com/in/yusasarisoy" target="_blank" rel="noreferrer">linkedin ↗</a>
+      <a href="https://www.youtube.com/@yusasarisoy" target="_blank" rel="noreferrer" data-i-aria="yt_aria" data-i-title="yt_title" aria-label="YouTube: song, film and series translations" title="Song, film and series translations">youtube ↗</a>
     </div>
     <form class="form" id="contactForm" action="https://formspree.io/f/mreynzwd" method="POST">
       <div class="field"><label class="mono" for="fn" data-i="f_name">Name</label><input class="input" type="text" id="fn" name="name" autocomplete="name" data-i-ph="f_name_ph" placeholder="Your name" required></div>
@@ -492,6 +494,7 @@ const S = {
     f_name: "Name", f_name_ph: "Your name", f_email: "Email", f_email_ph: "john@doe.com",
     f_msg: "Message", f_msg_ph: "What would you like to discuss?", f_send: "Send", f_ok: "Message received.",
     hex_aria: "Page colors",
+    yt_aria: "YouTube: song, film and series translations", yt_title: "Song, film and series translations",
     key_entries: "sections", key_theme: "light / dark", key_all: "all keys",
     hold_aria: "Tap for the CV view, hold to save the CV as a PDF",
     hold_idle: "cv · hold to save", hold_active: "keep holding", hold_saved: "CV.pdf saved",
@@ -534,6 +537,7 @@ const S = {
     f_name: "İsim", f_name_ph: "Adın Soyadın", f_email: "E-posta", f_email_ph: "john@doe.com",
     f_msg: "Mesaj", f_msg_ph: "Kısaca anlatman yeterli.", f_send: "Gönder", f_ok: "Mesajın alındı.",
     hex_aria: "Sayfa renkleri",
+    yt_aria: "YouTube: şarkı, film ve dizi çevirileri", yt_title: "Şarkı, film ve dizi çevirileri",
     key_entries: "bölümler", key_theme: "açık / koyu", key_all: "tüm tuşlar",
     hold_aria: "Dokun: CV görünümü, basılı tut: CV'yi PDF olarak indir",
     hold_idle: "cv · basılı tut, indir", hold_active: "bırakma", hold_saved: "CV.pdf indirildi",
@@ -753,6 +757,7 @@ function applyLang(next) {
   $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (typeof v === "string") { el.textContent = v; } });
   $$("[data-i-ph]").forEach((el) => { el.placeholder = t(el.dataset.iPh); });
   $$("[data-i-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.iAria)); });
+  $$("[data-i-title]").forEach((el) => { el.title = t(el.dataset.iTitle); });
   const toggle = $("#langToggle");
   toggle.textContent = t("lang_label");
   toggle.lang = lang === "en" ? "tr" : "en";
