@@ -296,9 +296,11 @@ body.still .still-layer .dot{animation:breathe 10s ease-in-out infinite}
   body{transition:none}
   .site-head,main,.site-foot,.still-layer,.cv-bar,.skip,.keys,.sheet-foot{display:none!important}
   .cv,.cv[hidden]{display:block!important;position:static;overflow:visible;padding:0}
-  .sheet{border:0;padding:12mm;min-height:0;max-width:none}
-  /* a fixed layer repeats on every printed page, so the theme color covers each page edge to edge */
-  body::before{content:"";position:fixed;inset:0;background:var(--bg);z-index:-1}
+  /* at least one A4 page tall at any layout width, so the theme color reaches the page bottom */
+  .sheet{border:0;padding:12mm;min-height:auto;max-width:none;aspect-ratio:210/297;background:var(--bg);box-shadow:0 0 0 8mm var(--bg);gap:10px}
+  /* Safari prints about 7% larger than Chrome; tighter rows keep the CV on one page in both */
+  .sec{padding-top:10px}
+  .line{padding:1px 0}
 }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
