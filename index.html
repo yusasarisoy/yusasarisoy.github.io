@@ -344,7 +344,7 @@ body.still .still-layer .dot{animation:breathe 10s ease-in-out infinite}
 
   <section id="process" class="wrap block process" data-entry>
     <div class="sec-head ruled mono"><span data-i="process_head">under the hood · how I ship apps</span><span>#0011</span></div>
-    <p class="lead" data-i="process_lead">My apps and games ship on a release pipeline I built and maintain. One hub. Every app. A new release every month.</p>
+    <p class="lead" data-i="process_lead">My apps ship on a release pipeline I built and maintain. One hub. Every app. A new release every month.</p>
     <ol class="steps" id="stepList"></ol>
     <div class="cards" id="cardList"></div>
   </section>
@@ -486,7 +486,7 @@ const S = {
     own_head: "own apps · live and maintained",
     archive_head: "archive · built with teams",
     process_head: "under the hood · how I ship apps",
-    process_lead: "My apps and games ship on a release pipeline I built and maintain. One hub. Every app. A new release every month.",
+    process_lead: "My apps ship on a release pipeline I built and maintain. One hub. Every app. A new release every month.",
     log_exp: "log · experience", log_contribution: "log · contribution", log_education: "log · education",
     cv_link: "read this page as a one-page CV",
     contact_h2: "Let's talk about the next app.",
@@ -529,7 +529,7 @@ const S = {
     own_head: "kendi uygulamalarım · yayında ve bakımda",
     archive_head: "arşiv · ekiplerle birlikte",
     process_head: "perde arkası · uygulamalarımı nasıl yayınlıyorum",
-    process_lead: "Uygulamalarım ve oyunlarım, kurduğum ve sürdürdüğüm bir yayın hattından çıkıyor. Tek merkez. Hepsi için. Her ay yeni bir sürüm.",
+    process_lead: "Uygulamalarım, kurduğum ve sürdürdüğüm bir yayın hattından çıkıyor. Tek merkez. Hepsi için. Her ay yeni bir sürüm.",
     log_exp: "kayıt · deneyim", log_contribution: "kayıt · katkı", log_education: "kayıt · eğitim",
     cv_link: "bu sayfayı tek sayfalık CV olarak oku",
     contact_h2: "Aklındaki uygulamayı konuşalım.",
@@ -594,17 +594,18 @@ const STEPS = [
   { en: ["Commit", "Work lands on main. The commits since the last release become the source for the release notes."], tr: ["Commit", "İş main'e gelir. Son sürümden bu yana atılan commit'ler sürüm notlarının kaynağı olur."] },
   { en: ["Build", "On a set day each month, the hub versions and tags every app. The builds start on their own."], tr: ["Build", "Her ay belirli bir günde merkez tüm uygulamaların sürümünü belirleyip tag'ler. Build'ler kendiliğinden başlar."] },
   { en: ["Localize", "What’s New is written from those commits, in each language the app supports, and committed with the release."], tr: ["Lokalizasyon", "Yenilikler metni bu commit'lerden, uygulamanın desteklediği her dilde yazılır ve sürümle birlikte commit'lenir."] },
-  { en: ["Publish", "Builds and notes land in App Store Connect. The app websites update right alongside."], tr: ["Yayın", "Build'ler ve notlar App Store Connect'e ulaşır. Uygulama siteleri de aynı anda güncellenir."] },
+  { en: ["Publish", "Once a build has processed, it is attached to its App Store version with the notes. The app websites update right alongside."], tr: ["Yayın", "Build işlendikten sonra notlarıyla birlikte App Store sürümüne eklenir. Uygulama siteleri de aynı anda güncellenir."] },
   { en: ["Review", "I read every version and note, edit if needed, and submit by hand. On purpose."], tr: ["İnceleme", "Her sürümü ve notu okur, gerekirse düzenler, incelemeye elle gönderirim. Bilerek."] }
 ];
 
 const CARDS = [
-  { en: ["Release automation", "One hub runs every app and game on a fixed monthly rhythm. Version, tag, release notes and App Store Connect, all from shared workflows."], tr: ["Yayın otomasyonu", "Tek merkez, tüm uygulama ve oyunları sabit bir aylık ritimde yürütür. Sürüm, tag, sürüm notları ve App Store Connect, hepsi ortak iş akışlarından."] },
+  { en: ["Release automation", "One hub runs every app on a fixed monthly rhythm. Version, tag, release notes and App Store Connect, all from shared workflows."], tr: ["Yayın otomasyonu", "Tek merkez, tüm uygulamaları sabit bir aylık ritimde yürütür. Sürüm, tag, sürüm notları ve App Store Connect, hepsi ortak iş akışlarından."] },
   { en: ["Localized release notes", "Per-language What’s New written from commit history, validated automatically and read by me before release."], tr: ["Lokalize sürüm notları", "Her dil için Yenilikler metni commit geçmişinden yazılır, otomatik doğrulanır ve yayından önce benim tarafımdan okunur."] },
   { en: ["Web and store in sync", "After each release, the app websites are checked against what shipped and updated in every language, so the site and the listing tell the same story."], tr: ["Site ve mağaza uyumlu", "Her sürümden sonra uygulama siteleri yayına çıkanla karşılaştırılıp her dilde güncellenir. Site ve mağaza sayfası aynı şeyi anlatır."] },
   { en: ["Speaks your language", "App, website and release notes ship in multiple languages from day one. Adding another is a few steps, not a project."], tr: ["Her dilde konuşur", "Uygulama, web sitesi ve sürüm notları ilk günden birden fazla dilde yayında. Yeni bir dil eklemek bir proje değil, birkaç adım."] },
   { en: ["Generated store screenshots", "App Store images are rendered straight from the designs, for every device size and every language, with copy taken from the app itself."], tr: ["Üretilen mağaza görselleri", "App Store görselleri doğrudan tasarımlardan, her cihaz boyutu ve her dil için üretilir. Metinler uygulamanın kendisinden gelir."] },
   { en: ["Store-ready landing pages", "Canonical URLs, social cards, multilingual pages, plus privacy, terms and support for App Review."], tr: ["Mağazaya hazır siteler", "Canonical URL'ler, sosyal kartlar, çok dilli sayfalar ve App Review için gizlilik, kullanım koşulları ve destek sayfaları."] },
+  { en: ["One design system", "Spacing, type and control sizes come from one template. A change there reaches every app at once, and a hand edit fails the check."], tr: ["Tek tasarım sistemi", "Boşluk, yazı ölçeği ve kontrol boyutları tek şablondan gelir. Bir değişiklik tüm uygulamalara aynı anda yansır, elle düzenleme kontrolden geçmez."] },
   { en: ["Release watchdog", "If a scheduled release doesn’t run, I hear about it the same day."], tr: ["Yayın bekçisi", "Planlanan bir yayın çalışmazsa aynı gün haberim olur."] },
   { en: ["A human gate", "Everything up to submission is automated. The final call stays with a person."], tr: ["İnsan kontrol noktası", "İncelemeye gönderime kadar her şey otomatik. Son karar bir insanda kalıyor."] }
 ];
@@ -682,7 +683,7 @@ function renderLists() {
 
   $("#cardList").innerHTML = CARDS.map((card, i) => `
     <div>
-      <span class="mono dim" style="min-width:28px">${"abcdefgh"[i]}</span>
+      <span class="mono dim" style="min-width:28px">${String.fromCharCode(97 + i)}</span>
       <span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px">${esc(card[lang][0])}</span><span class="small">${esc(card[lang][1])}</span></span>
     </div>`).join("");
 
