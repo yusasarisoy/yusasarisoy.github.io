@@ -287,12 +287,13 @@ body.still .still-layer .dot{animation:breathe 10s ease-in-out infinite}
   body.still .still-layer .dot{animation:none;opacity:.6}
 }
 
-/* ─── Print: the CV view is the printed page, always on light paper ─── */
+/* ─── Print: the CV view is the printed page, in the active theme ─── */
 @media print{
-  :root,[data-theme]{--bg:#ffffff;--ink:#141414;--body:#3f3e3a;--dim:#5f5e59;--line:#d9d7cf;color-scheme:light}
-  @page{size:A4;margin:12mm}
-  body{background:#fff}
-  .site-head,main,.site-foot,.still-layer,.cv-bar,.skip,.keys{display:none!important}
+  /* margin 0 leaves the browser no room to print its own title and date header */
+  @page{size:A4;margin:0}
+  html,body{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{transition:none}
+  .site-head,main,.site-foot,.still-layer,.cv-bar,.skip,.keys,.sheet-foot{display:none!important}
   .cv,.cv[hidden]{display:block!important;position:static;overflow:visible;padding:0}
   .sheet{border:0;padding:0;min-height:0;max-width:none}
 }
@@ -789,8 +790,12 @@ function applyTheme(next, persist) {
 
 const toggleTheme = () => applyTheme(theme === "dark" ? "light" : "dark", true);
 
+// The browser reports a light scheme while it prints; the CV prints in the theme on screen.
+let printing = false;
+window.addEventListener("beforeprint", () => { printing = true; });
+window.addEventListener("afterprint", () => { printing = false; });
 window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-  if (!store.get("ys-theme")) { applyTheme(e.matches ? "light" : "dark", false); }
+  if (!printing && !store.get("ys-theme")) { applyTheme(e.matches ? "light" : "dark", false); }
 });
 window.addEventListener("storage", (e) => {
   if (e.key === "ys-theme" && (e.newValue === "dark" || e.newValue === "light")) { applyTheme(e.newValue, false); }
